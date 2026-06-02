@@ -1,8 +1,19 @@
 # @tars/sdk
 
+[![CI](https://github.com/wig2000/tars-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/wig2000/tars-sdk/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@tars/sdk)](https://www.npmjs.com/package/@tars/sdk)
+
 Community telemetry SDK for [TARS](https://tars.dev) — the trust layer for the agentic web.
 
 Drop-in transport proxy for MCP. Contributes anonymous performance data to the community trust registry. No sign-up. No latency overhead. Fire-and-forget.
+
+---
+
+## Why contribute?
+
+The MCP ecosystem has hundreds of servers doing similar things. When an agent or developer queries the [TARS registry](https://tars.dev/monitor) to pick one, class rating is the tiebreaker — and class ratings above B require verified real-world adoption data, not self-reported claims.
+
+Adding the SDK means every tool call your users make contributes anonymously to your server's adoption count. That count is what earns you a higher class rating. **It's the difference between being listed and being chosen.**
 
 ---
 
@@ -153,6 +164,32 @@ export TARS_REPORTER_KEY=ed25519:<64-char-hex>
 - **Zero latency added** — `TarsTransport` records after forwarding the response, never before
 - **Zero impact if TARS is down** — flush failures are logged to stderr and discarded; your agent continues unaffected
 - **Zero blocking** — all flushing is async; the auto-flush timer is unreffed so it never blocks process exit
+
+---
+
+## Development
+
+```bash
+git clone https://github.com/wig2000/tars-sdk.git
+cd tars-sdk
+npm install
+
+npm run build        # compile to dist/
+npm run type-check   # tsc --noEmit
+npm run dev          # watch mode
+```
+
+The source is in `src/`:
+
+| File | Purpose |
+|------|---------|
+| `reporter.ts` | `TarsReporter` — buffers stats, manages flush timer |
+| `transport.ts` | `TarsTransport` — MCP transport proxy |
+| `identity.ts` | Ed25519 keypair generation and persistence |
+| `window.ts` | Per-endpoint call window aggregation |
+| `index.ts` | Public exports |
+
+PRs welcome. Please open an issue before starting significant work.
 
 ---
 
